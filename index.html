@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KPulse — K-pop news, concerts &amp; comebacks for your biases</title>
+<meta name="description" content="KPulse brings K-pop news from 20+ outlets, concerts, comeback countdowns and member birthdays for the artists you follow into one app. Six languages, widgets and alerts, no account and no ads.">
+<meta property="og:title" content="KPulse — K-pop news, concerts &amp; comebacks">
+<meta property="og:description" content="Everything about your biases in one place: news, tours, comebacks and birthdays. In English, 中文, 日本語, 한국어 and Español.">
+<meta property="og:image" content="https://thevsxtech.github.io/kpulse/icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Segoe UI", Roboto, sans-serif;
+    color: #1c1c1e;
+    background: #faf9fc;
+    line-height: 1.6;
+  }
+  .hero {
+    background:
+      radial-gradient(70% 60% at 20% 0%, rgba(255,79,163,0.30) 0%, rgba(255,79,163,0) 60%),
+      radial-gradient(70% 60% at 85% 10%, rgba(138,61,255,0.40) 0%, rgba(138,61,255,0) 60%),
+      #120B24;
+    color: #F6F3FF;
+    padding: 72px 24px 88px;
+    text-align: center;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+    background: rgba(255,79,163,0.16); color: #FF8CC6;
+    border-radius: 999px; padding: 4px 12px; margin-bottom: 24px;
+  }
+  .logo {
+    width: 104px; height: 104px; border-radius: 24px; display: block; margin: 0 auto 24px;
+    box-shadow: 0 14px 40px rgba(138,61,255,0.45);
+  }
+  h1 { font-size: 48px; font-weight: 800; letter-spacing: -0.8px; line-height: 1.15; }
+  h1 .grad { background: linear-gradient(90deg, #FF4FA3, #A66BFF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tagline { font-size: 20px; font-weight: 600; max-width: 620px; margin: 18px auto 6px; }
+  .tagline.zh { font-size: 16px; font-weight: 500; color: #B9B0D6; margin: 0 auto 36px; }
+  .badge {
+    display: inline-block; background: linear-gradient(90deg, #FF4FA3, #8A3DFF); color: #fff;
+    padding: 14px 28px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 16px;
+    box-shadow: 0 8px 24px rgba(255,79,163,0.35);
+    transition: transform 0.15s;
+  }
+  .badge:hover { transform: scale(1.03); }
+  .stats { display: flex; justify-content: center; gap: 32px; margin-top: 40px; flex-wrap: wrap; }
+  .stats div { font-size: 13px; color: #B9B0D6; }
+  .stats strong { display: block; font-size: 26px; color: #FF8CC6; font-weight: 800; }
+  main { max-width: 760px; margin: 0 auto; padding: 64px 24px; }
+  h2 { font-size: 28px; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.3px; }
+  h2 .zh { display: block; font-size: 15px; font-weight: 600; color: #8e8e93; letter-spacing: 0; }
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 56px; }
+  .feature { background: #fff; padding: 22px; border-radius: 18px; box-shadow: 0 2px 10px rgba(40,10,80,0.05); border: 1px solid #ECE7F5; }
+  .feature .icon { font-size: 22px; margin-bottom: 6px; }
+  .feature h3 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+  .feature h3 .zh { color: #8e8e93; font-weight: 500; font-size: 14px; margin-left: 4px; }
+  .feature p { color: #3c3c43; font-size: 15px; }
+  .feature p.zh { color: #6c6c70; font-size: 14px; margin-top: 4px; }
+  .sources { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .sources span { background: #fff; border: 1px solid #ECE7F5; border-radius: 999px; padding: 6px 14px; font-size: 14px; color: #3c3c43; }
+  .fineprint { font-size: 13px; color: #8e8e93; margin-bottom: 56px; }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 56px; }
+  .plan { background: #fff; padding: 24px; border-radius: 18px; border: 1px solid #ECE7F5; box-shadow: 0 2px 10px rgba(40,10,80,0.05); }
+  .plan.pro { border: 2px solid #A66BFF; }
+  .plan h3 { font-size: 18px; margin-bottom: 2px; }
+  .plan .price { font-size: 14px; color: #8A3DFF; font-weight: 700; margin-bottom: 12px; }
+  .plan ul { list-style: none; color: #3c3c43; font-size: 14px; }
+  .plan li { padding: 5px 0; }
+  .plan li .zh { display: block; color: #8e8e93; font-size: 13px; }
+  .note { background: #fff; border-left: 4px solid #FF4FA3; padding: 20px 24px; border-radius: 10px; color: #3c3c43; font-size: 15px; box-shadow: 0 2px 10px rgba(40,10,80,0.05); margin-bottom: 16px; }
+  .note .zh { color: #6c6c70; font-size: 14px; margin-top: 6px; }
+  footer { text-align: center; padding: 32px 24px 48px; color: #8e8e93; font-size: 14px; border-top: 1px solid #e5e2ec; }
+  footer a { color: #8A3DFF; text-decoration: none; margin: 0 12px; }
+  footer a:hover { text-decoration: underline; }
+  @media (max-width: 640px) {
+    h1 { font-size: 40px; }
+    .hero { padding: 56px 20px 72px; }
+    .features, .plans { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <span class="eyebrow">For K-pop fans</span>
+  <img class="logo" src="icon.png" alt="KPulse app icon">
+  <h1><span class="grad">KPulse</span></h1>
+  <p class="tagline">News, concerts, comebacks and birthdays for your biases — all in one place.</p>
+  <p class="tagline zh">本命的新闻、演出、回归和生日，一个 app 全掌握。</p>
+  <a class="badge" href="https://apps.apple.com/search?term=KPulse" id="appstore-link">Download on the App Store</a>
+  <div class="stats">
+    <div><strong>20+</strong>News outlets</div>
+    <div><strong>79</strong>Artists built in, add any</div>
+    <div><strong>6</strong>Languages</div>
+    <div><strong>0</strong>Accounts · ads</div>
+  </div>
+</section>
+
+<main>
+  <h2>Why KPulse?<span class="zh">为什么用 KPulse</span></h2>
+  <div class="features">
+    <div class="feature">
+      <div class="icon">📰</div>
+      <h3>News from 20+ outlets <span class="zh">多源新闻</span></h3>
+      <p>Soompi, Billboard, Korea JoongAng Daily, Kstyle, Yonhap and more, grouped by story and filtered to the artists you follow. Every story links to the original.</p>
+      <p class="zh">汇集韩、英、中、日主流媒体，按本命筛选，相同事件自动合并，均附原文链接。</p>
+    </div>
+    <div class="feature">
+      <div class="icon">✨</div>
+      <h3>Quick context <span class="zh">背景速览</span></h3>
+      <p>Short summaries and background for headline-only stories, made on your iPhone with Apple's on-device model where it's available.</p>
+      <p class="zh">对只有标题的新闻补充简短背景，在支持的设备上由 Apple 端侧模型生成。</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🎫</div>
+      <h3>Concerts &amp; tours <span class="zh">演出与巡演</span></h3>
+      <p>Upcoming shows for your biases, sorted by date or distance, with ticket links and tour news.</p>
+      <p class="zh">本命的演出场次，可按时间或距离排序，附购票链接和巡演新闻。</p>
+    </div>
+    <div class="feature">
+      <div class="icon">⏳</div>
+      <h3>Comeback countdowns <span class="zh">回归倒计时</span></h3>
+      <p>Pre-release albums from Apple Music with a D-day countdown and a reminder on release day.</p>
+      <p class="zh">来自 Apple Music 的预售专辑，D-day 倒计时，发行当天提醒你。</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🎂</div>
+      <h3>Birthdays &amp; anniversaries <span class="zh">生日与纪念日</span></h3>
+      <p>Member profiles with birthdays, zodiac signs and debut anniversaries, so you never miss a fan day.</p>
+      <p class="zh">成员资料：生日、星座、生肖、出道纪念日，粉丝节日不错过。</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🖼️</div>
+      <h3>Photocard maker <span class="zh">自制小卡</span></h3>
+      <p>Turn your own photos into photocards and concert memory frames, with holo, neon, film and ticket styles. (Pro)</p>
+      <p class="zh">用自己的照片做小卡和演唱会纪念照，多种卡框可选。（Pro）</p>
+    </div>
+    <div class="feature">
+      <div class="icon">📱</div>
+      <h3>Widgets &amp; alerts <span class="zh">小组件与通知</span></h3>
+      <p>Countdown and headline widgets for your Home and Lock Screen, plus optional alerts for news about your biases.</p>
+      <p class="zh">主屏和锁屏小组件，以及可选的本命新闻通知。</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🌏</div>
+      <h3>Six languages <span class="zh">六种语言</span></h3>
+      <p>English, 简体中文, 繁體中文, 日本語, 한국어 and Español, with headlines translated on device by Apple.</p>
+      <p class="zh">支持六种界面语言，标题可由 Apple 端侧翻译。</p>
+    </div>
+  </div>
+
+  <h2>Where the news comes from<span class="zh">新闻来源</span></h2>
+  <div class="sources">
+    <span>Soompi</span><span>Billboard</span><span>Rolling Stone</span><span>NME</span>
+    <span>Korea JoongAng Daily</span><span>The Korea Herald</span><span>The Korea Times</span><span>Korea.net</span>
+    <span>Yonhap</span><span>allkpop</span><span>Koreaboo</span><span>Kstyle</span>
+    <span>音楽ナタリー</span><span>WoW!Korea</span><span>Real Sound</span><span>South China Morning Post</span>
+    <span>韩联社中文</span><span>中央日报中文网</span><span>人民网 韩国频道</span><span>新浪娱乐</span>
+  </div>
+  <p class="fineprint">Public feeds, read directly by your device. KPulse shows headlines and links; the full article always opens on the publisher's site, and all rights stay with the publisher. KPulse is an independent fan app and is not affiliated with any artist, agency, label or publisher.</p>
+
+  <h2>Free &amp; Pro<span class="zh">免费版与 Pro</span></h2>
+  <div class="plans">
+    <div class="plan">
+      <h3>Free</h3>
+      <div class="price">$0</div>
+      <ul>
+        <li>All news, concerts, comebacks and birthdays<span class="zh">全部新闻、演出、回归与生日</span></li>
+        <li>Follow up to 8 artists<span class="zh">最多关注 8 位本命</span></li>
+        <li>Widgets, alerts and iCloud sync<span class="zh">小组件、通知、iCloud 同步</span></li>
+        <li>6 styles and 3 article translations a day<span class="zh">6 款皮肤，每天 3 次原文翻译</span></li>
+      </ul>
+    </div>
+    <div class="plan pro">
+      <h3>Pro</h3>
+      <div class="price">One-time purchase · no subscription</div>
+      <ul>
+        <li>Photocard &amp; concert memory maker — HD, no watermark, extra frames<span class="zh">小卡与纪念照制作：高清、无水印、更多卡框</span></li>
+        <li>Follow unlimited artists, unlimited saves<span class="zh">无限关注与收藏</span></li>
+        <li>All 12 styles, your bias's colours and 5 app icons<span class="zh">全部 12 款皮肤、本命配色、5 款图标</span></li>
+        <li>Unlimited article translation<span class="zh">原文翻译不限次数</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note">
+    <p>No account, no ads, no tracking. News is fetched on your iPhone and your photos never leave it. Only anonymous usage statistics are collected, and you can turn them off.</p>
+    <p class="zh">无需注册、无广告、无追踪。新闻在你的手机上读取，照片不会离开你的设备。仅收集匿名使用统计，并可随时关闭。</p>
+  </div>
+</main>
+
+<footer>
+  <a href="support.html">Support</a> ·
+  <a href="privacy.html">Privacy</a> ·
+  <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a> ·
+  <a href="mailto:thevsx.tech@gmail.com">Contact</a>
+  <p style="margin-top:16px;">KPulse. © 2026 OpenWord. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
